@@ -75,7 +75,7 @@ export function MembershipForm({ nextEvent, venue, whatsappInvite }: Props) {
                 onChange={() => setNameTaken(false)} onBlur={async (e) => setNameTaken(!(await checkBladerName(e.target.value)).available)} />
               {nameTaken && <p id="blader_name_hint" role="alert" className="text-destructive mt-1 text-sm">This blader name is already taken. Choose another one.</p>}
             </div>
-            <div><label className={label} htmlFor="whatsapp">WhatsApp number<Req /></label><Input id="whatsapp" name="whatsapp" type="tel" placeholder="08xx" autoComplete="tel" maxLength={20} required /></div>
+            <div><label className={label} htmlFor="whatsapp">WhatsApp number<Req /></label><Input id="whatsapp" name="whatsapp" type="tel" placeholder="08xx or +65…" autoComplete="tel" maxLength={20} required /></div>
             <div>
               <label className={label} htmlFor="age_group">Age group<Req /></label>
               <NativeSelect id="age_group" name="age_group" required defaultValue="" onChange={(e) => setAgeGroup(e.target.value)}>
@@ -86,7 +86,7 @@ export function MembershipForm({ nextEvent, venue, whatsappInvite }: Props) {
             {ageGroup === "under12" && (
               <>
                 <div><label className={label} htmlFor="guardian_name">Guardian name<Req /></label><Input id="guardian_name" name="guardian_name" maxLength={60} required /></div>
-                <div><label className={label} htmlFor="guardian_whatsapp">Guardian WhatsApp<Req /></label><Input id="guardian_whatsapp" name="guardian_whatsapp" type="tel" placeholder="08xx" maxLength={20} required /></div>
+                <div><label className={label} htmlFor="guardian_whatsapp">Guardian WhatsApp<Req /></label><Input id="guardian_whatsapp" name="guardian_whatsapp" type="tel" placeholder="08xx or +65…" maxLength={20} required /></div>
               </>
             )}
             <div>
