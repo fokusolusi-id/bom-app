@@ -20,12 +20,16 @@ export type Registration = {
   paymentProofPath: string;
 };
 
-/** Normalises 08xx / 62xx / +62xx numbers to +62xx. */
+/**
+ * Normalises to E.164. A number written with + keeps its country code; anything else is Indonesian
+ * (08xx / 62xx / 8xx become +62xx).
+ */
 export function normalizeWhatsapp(raw: unknown): string {
   const digits = typeof raw === "string" ? raw.replace(/[\s\-().]/g, "") : "";
-  const local = digits.replace(/^\+?62/, "").replace(/^0/, "");
-  const number = `+62${local}`;
-  if (!/^\+62[0-9]{8,13}$/.test(number)) throw new Error("Invalid WhatsApp number");
+  const foreign = digits.startsWith("+") && !digits.startsWith("+62");
+  const number = foreign ? digits : `+62${digits.replace(/^\+?62/, "").replace(/^0/, "")}`;
+  const valid = foreign ? /^\+[1-9][0-9]{7,14}$/ : /^\+62[0-9]{8,13}$/;
+  if (!valid.test(number)) throw new Error("Invalid WhatsApp number");
   return number;
 }
 

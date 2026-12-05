@@ -85,6 +85,15 @@ describe("parseRegistration", () => {
     expect(normalizeWhatsapp("+6281234567890")).toBe("+6281234567890");
     expect(() => normalizeWhatsapp("12345")).toThrow();
   });
+
+  it("accepts other countries' numbers written with +", () => {
+    expect(normalizeWhatsapp("+65 9123 4567")).toBe("+6591234567");
+    expect(normalizeWhatsapp("+60 12-345 6789")).toBe("+60123456789");
+    expect(normalizeWhatsapp("+1 (415) 555-0123")).toBe("+14155550123");
+    expect(() => normalizeWhatsapp("+0123456789")).toThrow();
+    expect(() => normalizeWhatsapp("+12345")).toThrow();
+    expect(() => normalizeWhatsapp("+62 12345")).toThrow();
+  });
   it("parses a registration with the optional field empty", () => {
     expect(reg()).toEqual({
       fullName: "Rakha Putra", bladerName: "Rakha", whatsapp: "+6281234567890", address: "Jl. Contoh No. 1, Medan", ageGroup: "all",
